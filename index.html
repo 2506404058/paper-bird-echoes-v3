@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>长大以后，我成了谁 · V3.0《回声》</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>长大以后，我成了谁 · V3.1《回声》</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}body{background:#171f26;margin:0;display:grid;place-items:center;height:100dvh;color:#fff9e8;font-family:system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden}canvas{width:100%;height:100%;display:block}button{cursor:pointer;border:none;font:inherit;color:inherit;background:none;transition:background .18s,transform .18s}button:active{transform:scale(.94)}#tools{position:absolute;right:2%;top:3%;display:flex;gap:calc(var(--unit, 1vw) * .7);z-index:3}#tools button,.touch button{display:grid;place-items:center;width:calc(var(--unit, 1vw) * 3.6);height:calc(var(--unit, 1vw) * 3.6);border-radius:100%;background:#142735b8;border:1px solid #fff6;font-size:calc(var(--unit, 1vw) * 1.9)}#tools button:hover,.touch button.down{background:#ae4735}#tools svg{width:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse 46% 56% at 49% 47%,#103747db,#18384886 60%,transparent),linear-gradient(#152a3522,transparent 60%,#14293577);text-shadow:0 calc(var(--unit, 1vw) * .2) calc(var(--unit, 1vw) * 1) #09263180}
@@ -32,9 +32,11 @@ main.tall canvas{object-fit:cover;object-position:79% center}
 #entry{font-size:16px;width:54%}
 #go{padding:calc(var(--unit, 1vw) * 1.3) calc(var(--unit, 1vw) * 3.2)}
 }
+@media (max-height:440px) and (orientation:landscape){#cover:not(.end) #keys{display:none}#letters{margin-top:4px!important}}#letters{border:1px solid #f4d294a8;border-radius:6px;background:#0e2939e8;color:#ffe4a4;font-size:clamp(14px,calc(var(--unit)*1.65),25px);padding:9px 15px;margin-top:12px}.tall #letters{font-size:16px}.tall #cover:not(.end){padding-bottom:7%}.tall #keys{margin-top:6px}
+@media(max-height:610px) and (orientation:portrait){.tall #cover:not(.end){padding-bottom:3%}}
 </style>
 <div id="loading">正在翻开故事…</div><main><canvas width="1680" height="945"></canvas>
-<section id="cover"><div id="sub"></div><h1></h1><div id="story"></div><input id="entry" maxlength="20" hidden><div id="options" hidden></div><div id="buttons"><button id="go">开始旅程　→</button><button id="second" hidden></button></div><div id="keys"></div></section>
+<section id="cover"><div id="sub"></div><h1></h1><div id="story"></div><input id="entry" maxlength="20" hidden><div id="options" hidden></div><div id="buttons"><button id="go">开始旅程　→</button><button id="second" hidden></button></div><button id="letters" hidden>纸间来信</button><div id="keys"></div></section>
 <div class="touch" hidden><div><button data-k="l">◀</button><button data-k="r">▶</button></div><div><button data-k="e" id="act">画</button><button data-k="j">↑</button></div></div>
 <div id="tools"><button id="clue" hidden title="线索 H">?</button><button id="library" hidden>目录</button><button id="erase" hidden title="擦掉蜡笔线 X">✎</button><button id="swap" hidden title="现实与想象 Q">☽</button><button id="pause" hidden title="暂停 Esc">Ⅱ</button><button id="reset" hidden title="返回安全点 R" aria-label="返回安全点">↻</button><button id="sound" title="声音" aria-label="切换声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="wave" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button></div></main><div id="rotate">横过手机，画面会更大</div>
 <script>
@@ -111,8 +113,8 @@ function platforms(){return room?[[0,1200,548],[580,717,463],[748,995,391]]:[...
 function msg(s,n=3){toast=s;until=t+n}
 function overlay(top,heading,story,button){
 $('#cover').className=mode=='title'?'':'end';$('#cover').hidden=false;$('#sub').innerText=top;$('h1').innerText=heading;$('#story').innerText=story;$('#go').innerText=button;$('#keys').hidden=mode!='title';$('#keys').innerText=phone?'建议横屏 · 左侧移动　右侧互动与跳跃':'A D 移动　 空格 跳跃　 E 互动　 Q 想象　 鼠标画桥';ui()}
-function ui(){let on=mode=='play';$('#clue').hidden=!level||!on;for(let el of $all('.touch,#pause,#reset'))el.hidden=!on;$('#swap').hidden=!on||room;$('#erase').hidden=!on||room||!strokes.length;$('#swap').title='现实与想象 Q';$('#swap').innerText=magic?'☀':'☾';if(level){$('#swap').hidden=!on||![2,3,9,13,14].includes(level);$('#swap').title=level==9?'切换皮带 Q':level<4?'转动镜子 Q':'切换形态 Q';$('#swap').innerText=level==3||level==2?'镜':level==9?'带':'换';if(level==15)$('#erase').hidden=!on||!strokes.length}}
-function title(){mode='title';overlay('回 声　 ·　 E C H O E S　 /　 V3.0','长大以后，\n我成了谁','小纸，等我长大了，还能飞吗？','翻开第一页　→')}
+function ui(){mailButton();let on=mode=='play';$('#clue').hidden=!level||!on;for(let el of $all('.touch,#pause,#reset'))el.hidden=!on;$('#swap').hidden=!on||room;$('#erase').hidden=!on||room||!strokes.length;$('#swap').title='现实与想象 Q';$('#swap').innerText=magic?'☀':'☾';if(level){$('#swap').hidden=!on||![2,3,9,13,14].includes(level);$('#swap').title=level==9?'切换皮带 Q':level<4?'转动镜子 Q':'切换形态 Q';$('#swap').innerText=level==3||level==2?'镜':level==9?'带':'换';if(level==15)$('#erase').hidden=!on||!strokes.length}}
+function title(){mode='title';overlay('回 声　 ·　 E C H O E S　 /　 V3.1','长大以后，\n我成了谁','小纸，等我长大了，还能飞吗？','翻开第一页　→')}
 function player(x,y){p={x,y,v:0,w:0,face:1,floor:true,g:.1,s:0};jump=0;ladder=false;stretch=0;cam=room?0:clamp(x-392,0,4780);bx=x+76;by=y-108;flash=.72}
 function play(){phrase=0;nextPulse=0;mode='play';library.hidden=false;$('#cover').hidden=true;ui();k={};$('#go').blur()}
 function begin(){room=true;fold=0;magic=false;mix=0;taken=[];strokes=[];inkLeft=630;visit=escaped=goal=locked=false;checkpoint=[170,548];player(...checkpoint);play();until=0;note(523)}
@@ -131,16 +133,16 @@ else if(!room&&abs(p.x-5650)<94&&p.y>325){ladder=true;p.x=5650;p.w=0}
 else if(!room&&p.x>=1530&&p.x<1850)swap()
 else if(!room&&p.x>4350&&p.x<4650){visit=true;msg('小纸：你刚刚好高呀。可我还是认得那条围巾。',4)}}}
 const map={KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',Space:'j',KeyW:'j',ArrowUp:'j',KeyE:'e'}
-onkeydown=e=>{if(e.isComposing)return;if(e.target===entry){if(e.code=='Enter')action();return}if(!$('#options').hidden)return;let b=map[e.code];if(b||e.code=='Enter')e.preventDefault();if(e.repeat)return;if(e.code=='Escape')return pause();if(mode!='play'){if(['Enter','Space'].includes(e.code))$('#go').click();return}if(e.code=='KeyH')$('#clue').click();if(e.code=='KeyR')reset();if(e.code=='KeyX')clearLines();if(e.code=='KeyQ')swap();if(b)down(b)}
+onkeydown=e=>{if(mode=='mail'){e.preventDefault();if(!e.repeat)mailKey(e);return}if(e.isComposing)return;if(e.target===entry){if(e.code=='Enter')action();return}if(!$('#options').hidden)return;let b=map[e.code];if(b||e.code=='Enter')e.preventDefault();if(e.repeat)return;if(e.code=='Escape')return pause();if(mode!='play'){if(['Enter','Space'].includes(e.code))$('#go').click();return}if(e.code=='KeyH')$('#clue').click();if(e.code=='KeyR')reset();if(e.code=='KeyX')clearLines();if(e.code=='KeyQ')swap();if(b)down(b)}
 onkeyup=e=>k[map[e.code]]=false
 onblur=()=>{k={};held=null;$all('.down').forEach(el=>el.classList.remove('down'))}
 $all('[data-k]').forEach(el=>{el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('down');down(el.dataset.k)};el.onlostpointercapture=()=>{k[el.dataset.k]=false;el.classList.remove('down')}})
 function point(e){let r=canvas.getBoundingClientRect();let turn=frame.classList.contains("turn"),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height,gx=1200*(turn?v:u),gy=675*(turn?1-u:v);if(level==15){let x=clamp(gx,241,808),y=clamp(gy,340,595);for(let a of [268,773])if(abs(a-x)<30&&abs(574-y)<34)return [a,574];return [x,y]}return [clamp(gx+cam,860,1420),clamp(gy,260,570)]}
-canvas.onpointerdown=e=>{if(mode!='play'||(level!=15&&(room||p.x<460||p.x>1650))||inkLeft<=0)return;canvas.setPointerCapture(e.pointerId);held=e.pointerId;let [u,v]=point(e);strokes.push([abs(u-902)<45&&abs(v-492)<45?[902,491]:[u,v]]);ui()}
+canvas.onpointerdown=e=>{if(mode=='mail'){mailTap(e);return}if(mode!='play'||(level!=15&&(room||p.x<460||p.x>1650))||inkLeft<=0)return;canvas.setPointerCapture(e.pointerId);held=e.pointerId;let [u,v]=point(e);strokes.push([abs(u-902)<45&&abs(v-492)<45?[902,491]:[u,v]]);ui()}
 canvas.onlostpointercapture=()=>held=null
 canvas.onpointermove=e=>{if(e.pointerId!==held||inkLeft<=0)return;let a=strokes.at(-1),[x,y]=point(e),[u,v]=a.at(-1),d=Math.hypot(x-u,y-v);if(abs(x-1382)<28&&abs(y-508)<26){x=1382;y=507;d=Math.hypot(x-u,y-v)}if(d<3)return;let frac=min(1,inkLeft/d);a.push([u+(x-u)*frac,v+(y-v)*frac]);inkLeft=max(0,inkLeft-d);if(t>trail){rustle(3900,.15,.09);note(500-y*.5,.08,.014);trail=t+.055}}
 function dust(x,y){for(let j=0;j<9;j++)puffs.push({x,y,u:Math.random()*110-55,v:-Math.random()*85,a:.48})}
-function update(dt){if(level){runStage(dt);return}
+function update(dt){if(mode=="mail")return;if(level){runStage(dt);return}
 if(mode!='play')return
 let x=p.x,y=p.y,m=+!!k.r-+!!k.l
 if(room&&fold<1&&abs(x-451)<102&&k.e){fold=min(1,fold+dt*.75);if(fold==1){rustle(2850,.5,.15);note(880);msg('“我叫小纸。窗外那棵树，是我的家。”',3.3)}}
@@ -253,7 +255,7 @@ if(cam>3150&&cam<4680){line([[4440,460],[4440,356]],'#874a26',9);shape([[4440,35
 if(cam>4000){for(let i=0;i<7;i++)dot(5650,315+i*39+sin(t*3)*3,4,'#fff8ad')}
 for(let [i,[x,y]] of stars.entries())if(!taken[i]&&abs(x-cam-600)<660)star(x,y+sin(t*3+i)*6,18)
 c.restore()}
-function paint(){if(!ready)return;if(level){stageArt();return}if((!p||mode=='page')&&mode!='title'){picture(2);return}
+function paint(){if(!ready)return;if(mode=="mail"){mailArt();return}if(level){stageArt();return}if((!p||mode=='page')&&mode!='title'){picture(2);return}
 if(!ready)return
 if(mode=='title'||mode=='end'){picture(2);hero(651,603,1,1.59);bird(764,447+sin(t*3)*12,1.25,-1);specks();return}
 if(room){picture(1);rect(0,548,1200,130,grad(548,678,'#9b5837bd','#361f1ae6'));line([[0,548],[1200,548]],'#fbc481',5)
@@ -321,16 +323,20 @@ function advance(){
 let n=level
 remember()
 if(n===15)return panel('木板下的信 · 五岁','你后来成为了……','“我想成为'+data.wish+'。”\n小纸抬起头，等你写下回信。','封好回信',v=>{data.reply=v||'还在路上。';data.complete=true;storeGame();ending()},'',null,'给小时候的自己一句话（选填）')
+if([3,6,9].includes(n)&&!mailRead(n/3-1)){
+ let i=n/3-1,next=()=>loadLevel(n+1)
+ return panel('小纸捎来一封信  /  可选插曲',postNames[i],['全班都走了，教室里还有一盏灯。','掌声停了。有个人还在哼那首歌。','三只钟走着不同的时间。有人在家等你。'][i],'拆开信封',()=>openMail(i,next),'以后再读',next)
+}
 loadLevel(n+1)}
 function result(){let f=profile().main;return data.route==3?'试卷背面的天空':f==1?(data.flags[1]==2?'未干的颜料':'方格外的路'):f==2?(data.flags[2]==1?'掌声与钟声':'留给自己的下午'):data.machine=='加班晋升'?'一直在路上':data.flags[3]==2?'回家的车票':'停下的分针'}
 function epilogue(){return {'试卷背面的天空':'纸背的小洞里有一封信：“下次，记得带我一起走。”','方格外的路':'我拿着那枚印章，在格子外面盖了第一朵花。','停下的分针':'我把铜牌压在纸上。这一晚，没有风能吹走我的画。','掌声与钟声':'掌声和下班的钟声撞在了一起。钟敲了六下，我准时关了灯。','未干的颜料':'画到一半，颜料沾上了袖口。这次我没急着洗掉它。','留给自己的下午':'树影挪过了半张长椅。我和小纸坐到太阳落山。','回家的车票':'我用旧车票折了一只鸟，放在家里那扇不漏风的窗边。','一直在路上':'地图的边缘还有一点空白。我用黄蜡笔添了一条小路。'}[result()]}
-function ending(){level=0;ch=0;cam=0;mode='page';panel('终章  /  纸星 '+(data.count+data.marks.filter(Boolean).length)+' 枚','《'+result()+'》','五岁时，我想成为'+data.wish+'。\n今天的回信：“'+data.reply+'”\n'+epilogue()+'\n'+routes[data.route]+'　/　'+formNames[profile().main]+'留下了最深的印记。','保存人生明信片',()=>{postcard();ending()},'回到封面',home)}
+function ending(){level=0;ch=0;cam=0;mode='page';panel('终章  /  纸星 '+(data.count+data.marks.filter(Boolean).length)+' 枚','《'+result()+'》','五岁时，我想成为'+data.wish+'。\n今天的回信：“'+data.reply+'”\n'+epilogue()+'\n'+routes[data.route]+'　/　'+formNames[profile().main]+'留下了最深的印记。'+(seals==7?'\n六十一岁那年，我给树屋装了一盏灯。':'\n纸间来信  '+sealCount()+'/3  ·  可从封面进入信箱。'),'保存人生明信片',()=>{postcard();ending()},'回到封面',home)}
 function postcard(){
 let a=document.createElement('canvas');a.width=1200;a.height=675;let g=a.getContext('2d');g.drawImage(imgs[2],0,0,1200,675);let shade=g.createLinearGradient(0,0,960,0);shade.addColorStop(0,'#0b293aed');shade.addColorStop(1,'#12334418');g.fillStyle=shade;g.fillRect(0,0,1200,675)
 function label(s,x,y,n,col=cream){g.fillStyle=col;g.font='bold '+n+'px KaiTi,serif';g.fillText(s,x,y,735)}
 label('长大以后，我成了谁   /   回声  ·  六十岁',70,96,24,gold);label(result(),67,199,63);label('五岁：我想成为'+data.wish+'。',70,280,29)
 label('回信：'+data.reply,70,345,29);label(epilogue(),70,404,22);label(['我的行囊',data.flags[1]==1?'印章':'纸鸟',data.flags[2]==1?'掌声':'歌声',data.flags[3]==1?'奖牌':'车票'].join('   ·   '),70,481,23,gold)
-label('一路上，拾起了 '+(data.count+data.marks.filter(Boolean).length)+' 枚纸星。',70,545,24)
+label('纸星  '+(data.count+data.marks.filter(Boolean).length)+'   /   来信  '+sealCount()+'   '+stamps.filter((v,i)=>mailRead(i)).join(' · '),70,545,24)
 label(routes[data.route]+'    ·    '+data.stage+'    ·    '+data.machine,70,588,23,cream);label(historyLine(),70,632,21,gold)
 let link=document.createElement('a');link.href=a.toDataURL();link.download='给小时候的我.png';link.click()}
 function atlas(){if(!save)return;held=null;let back=mode=='title'?home:play
@@ -643,7 +649,7 @@ function runStage(dt){
  }
  if(n==8){
    if(startE&&p.floor){let idx=[288,603,925].findIndex(u=>abs(x-u)<77)
-    if(idx>=0&&!data.hours.includes(idx)){data.hours.push(idx);note(659);storeGame()}}
+    if(idx>=0&&data.hours.length<2&&!data.hours.includes(idx)){data.hours.push(idx);note(659);storeGame()}}
    if(data.hours.length==2)win()
  }
  const dom=profile().main
@@ -887,6 +893,187 @@ let tip=echoTip()||'向右走';if(phone)tip=tip.replaceAll('E','手').replaceAll
 ribbon(tip)
 if(flash>0)rect(0,0,1200,675,'rgba(255,249,223,'+flash+')')}
 
+
+// Paper letters are kept apart from the current playthrough.
+const postNames=['最后一盏灯','散场后的歌','六点整','树屋的夜空']
+const stamps=['窗灯','音符','分针']
+const pitches=[392,494,587.33,784]
+let mail=null,seals=0
+try{seals=Number(localStorage.getItem('echo.letters.1'))&7}catch{}
+function sealCount(){return [1,2,4].filter(b=>b&seals).length}
+function mailRead(i){return !!(seals&(1<<i))}
+function mailButton(){
+ let b=$('#letters');b.hidden=mode!='title'
+ b.textContent='纸间来信  '+sealCount()+'/3'
+}
+function openMail(i=-1,back=home){
+ audio();clearPanel();mode='mail';k={};held=null;ui();library.hidden=true
+ mail={i,back,focus:0,start:t,last:-1,lights:[1,0,0,0],hands:[1,1,0],hits:0,hint:false,round:0,sequence:[0,2,1],pulse:-1,until:0,steps:0,fly:0}
+ if(i==1)sing()
+ if(i==3){mail.lit=false;voice(196,2,.06)}
+}
+function sing(){let m=mail;m.start=t+.55;m.last=-1;m.hits=0;m.until=0;m.echo=true}
+function finishLetter(){
+ let m=mail
+ m.done=true;m.start=t;seals|=1<<m.i
+ try{localStorage.setItem('echo.letters.1',String(seals))}catch{}
+ for(let j=0;j<4;j++)voice(pitches[j],1.4,.064,'sine',j*.16)
+}
+function mailExit(){
+ let m=mail;mail=null
+ if(m.back===home&&m.i>=0)return openMail()
+ m.back()
+}
+function mailMove(a){
+ let m=mail,i=m.i
+ if(a=='exit')return mailExit()
+ if(i<0){if(a==3&&seals!=7)return;return openMail(a)}
+ if(i==3&&!m.lit){m.lit=true;m.start=t;for(let j=0;j<7;j++)voice(pitches[[0,2,1,3,2,1,0][j]],1.7,.068,'sine',j*.42);return}
+ if(m.done||i==3){if(t-m.start<(i==3?4:.4))return;return mailExit()}
+ if(a=='hint'){m.hint=!m.hint;return}
+ if(a=='reset'){if(i==1)sing();else openMail(i,m.back);return}
+ if(i==1&&m.echo)return
+ m.focus=a;m.steps++;m.pulse=a;m.until=t+.36
+ if(i==0){
+  m.lights=m.lights.map((v,j)=>Math.abs(j-a)<=1?1-v:v)
+  rustle(990);note(pitches[a]/2)
+  if(!m.lights.some(Boolean))finishLetter()
+ }else if(i==1){
+  note(pitches[a],.74)
+  if(a!==m.sequence[m.hits]){m.hits=0;m.wrong=t+1.2;return}
+  if(++m.hits==m.sequence.length){
+   if(m.round)return finishLetter()
+   m.round++;m.sequence=[0,2,1,3,2];sing();m.start+=.45
+  }
+ }else{
+  m.hands[a]=(m.hands[a]+1)%4
+  let b=(a+1)%3;m.hands[b]=(m.hands[b]+3)%4
+  rustle(400,.22);note(197+62*a)
+  if(m.hands.every(v=>v==2))finishLetter()
+ }
+}
+function mailKey(e){
+ let m=mail,n=m.i==2?3:4
+ if(e.code=='Escape')return mailExit()
+ if(e.code=='KeyH'&&m.i>=0&&m.i<3&&!m.done)return mailMove('hint')
+ if(e.code=='KeyR'&&m.i>=0&&m.i<3&&!m.done)return mailMove('reset')
+ if(map[e.code]=='l'||map[e.code]=='r')m.focus=(m.focus+n+(map[e.code]=='r'?1:-1))%n
+ if(['Space','Enter','KeyE'].includes(e.code))mailMove(m.focus)
+ if(+e.key>=1&&+e.key<=n)mailMove(+e.key-1)
+}
+function mailTap(e){
+ let r=canvas.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height,rot=frame.classList.contains('turn')
+ let x=1200*(rot?v:u),y=675*(rot?1-u:v),m=mail
+ if(y<112&&x<240)return mailExit()
+ if(m.i==3&&!m.lit&&Math.hypot(x-888,y-243)>204)return;if(m.done||m.i==3)return mailMove(0)
+ if(y>550&&m.i>=0){if(x<330)mailMove('reset');if(x>870)mailMove('hint');return}
+ if(y<205||y>530)return
+ let n=m.i==2?3:4
+ if(x>100&&x<1100)mailMove(Math.floor((x-100)*n/1000))
+}
+function tagMail(x,y,w,s,lit=false){
+ rect(x-w/2,y-33,w,66,lit?'#ad412e':'#102938ea',16);text(s,x,y+9,24,cream)
+}
+function mailArt(){
+ let m=mail,i=m.i,age=t-m.start
+ picture([2,3,4,5,2][i+1]);rect(0,0,1200,675,grad(0,675,'#0926339c','#07182de8'))
+ specks()
+ tagMail(123,58,190,m.back!==home?'继续长大':i<0?'返回封面':'回到信箱')
+ if(i==3){
+   rect(0,0,1200,675,'#091a3b63')
+   let count=(save?.count||0)+(save?.marks||[]).filter(Boolean).length
+   if(!m.lit)age=-1
+   let glow=m.lit?clamp(age*.75):.12+.08*sin(t*4)
+   let g=c.createRadialGradient(890,245,4,890,245,258)
+   g.addColorStop(0,'rgba(255,231,147,'+glow+')');g.addColorStop(1,'#ffad4700')
+   rect(600,0,600,535,g)
+   if(m.lit)for(let j=0;j<count;j++)star(85+(j*217)%1030,116+(j*67)%248,clamp(age-j*.09)*7+2+sin(t*3+j))
+   prop(0,326,489,548,212)
+   let dots=[[157,272],[285,207],[382,267],[533,127],[660,253],[833,155],[1020,216]]
+   for(let j=0;j<dots.length;j++){
+    let [x,y]=dots[j],q=clamp((age-j*.42)*2.4)
+    if(j&&q){let [a,b]=dots[j-1];line([[a,b],[a+(x-a)*q,b+(y-b)*q]],'#f9da9488',3)}
+    if(q)star(x,y,(19+sin(t*3+j)*3)*q)
+   }
+   hero(535,543,1,1.13);hero(659,543,-1,.82);bird(555+166*sin(age*.7),345+cos(age*2)*25,1.2)
+   text('六十一岁  ·  我给树屋装了一盏灯',600,78,31,gold)
+   let dream=save?.wish
+   rect(70,562,1060,96,'#091e32d9',15)
+   if(!m.lit){text('点一下树屋，把路上捡到的 '+count+' 枚纸星送回夜空。',600,620,26);star(891,248,31+sin(t*4)*5)}
+   else{
+    text(age<4?'“你后来，成了'+(dream||'想成为的人')+'吗？”':'“我每天六点回家。来，今天教你折一只会飞的鸟。”',600,604,25)
+    text(age<4?'小纸正在连起星星…':'轻触返回信箱',600,637,19,gold)
+   }
+   return
+ }
+ if(m.done){
+  let lines=[
+   ['值日簿的最后一页','你走以后，我在教室里又坐了一会儿。','我也曾经想画一棵蓝色的树。','你的老师'],
+   ['观众席第七排','所有人都在等你唱高音。','我最喜欢的，是你换气时那声没忍住的笑。','那个陪你走回家的人'],
+   ['冰箱上的便签','今天我学会了自己热饭。','明天能不能早点回来？我想教你。','家里的小朋友']
+  ][i]
+  c.save();c.translate(600,337+55*(1-clamp(age*3)));c.rotate(-.024)
+  rect(-408,-213,816,426,'#f7eacf',6)
+  for(let y=-48;y<133;y+=56)line([[-370,y],[370,y]],'#9cb0ae82',1.5)
+  text(lines[0],0,-124,35,'#873e2b')
+  text(lines[1],-345,-61,26,ink,'left');text(lines[2],-345,-5,26,ink,'left')
+  text('—— '+lines[3],340,102,24,ink,'right')
+  text('收好  ·  '+stamps[i]+'     '+sealCount()+' / 3',-345,161,21,'#91422c','left')
+  bird(288,-147+sin(t*2)*5,1.24,-1);c.restore()
+  tagMail(600,607,386,m.back!==home?'收起信，继续长大':seals==7?'回信箱看后日谈':'收起这封信',true)
+  return
+ }
+ text(i<0?'纸 间 来 信':postNames[i],600,92,46,cream)
+ let hint=i<0?'三封没有寄出的信  ·  可独立游玩，保留主线进度':[
+ '关掉所有灯。轻触一扇窗，左右相邻的灯也会改变。',
+ m.echo?'听小纸唱，记住亮起的顺序。':m.wrong>t?'弹错了，慢慢来。从第一个音开始。':'轮到你了，按相同顺序弹奏。',
+ '把三只钟都调到六点。拨动一只，下一只会反转一格。'][i]
+ text(hint,600,164,25)
+ if(i==1&&m.echo){
+   let beat=Math.floor(age/.72)
+   if(beat>=m.sequence.length)m.echo=false
+   else if(beat>=0&&beat!=m.last){m.last=beat;m.pulse=m.sequence[beat];m.until=t+.49;note(pitches[m.pulse],.77)}
+ }
+ let n=i==2?3:4
+ for(let j=0;j<n;j++){
+  let x=100+1000*(j+.5)/n,y=357,lit=m.until>t&&m.pulse==j
+  if(m.focus==j)rect(x-113,221,226,286,'#ffe0a8',17)
+  rect(x-109,225,218,278,lit?'#9d492d':'#112937ed',14)
+  if(i<0){
+   if(j==0){prop(1,x-83,y-89,166,114);star(x+13,y-87,18)}
+   if(j==1)bird(x,y-27+sin(t*3)*7,1.95)
+   if(j==2)wheel(x,y-29,68,t*.31,gold)
+   if(j==3){for(let a=0;a<3;a++)star(x+(a-1)*51,y-32+sin(a*3+t)*16,mailRead(a)?24:10)}
+   text(postNames[j],x,421,27)
+   text(j==3?(seals==7?'读后日谈':sealCount()+' / 3'):(mailRead(j)?'已收好 · 再玩':'拆开信封'),x,466,21,gold)
+  }else if(i==0){
+   let on=m.lights[j]
+   c.save();if(on){c.shadowBlur=42;c.shadowColor='#ffc974'}
+   rect(x-72,259,144,150,on?'#ffda82':'#385168',5);c.restore()
+   dot(x+35,292,14,on?'#fff8db':'#cee5ee');dot(x+29,287,13,on?'#ffda82':'#385168')
+   line([[x,259],[x,409]],ink,7);line([[x-72,333],[x+72,333]],ink,7)
+   text((j+1)+'   '+(on?'亮':'暗'),x,467,26,on?gold:cream)
+  }else if(i==1){
+   if(lit)bird(x,289+sin(t*8)*9,1.24)
+   let yy=386-j*14
+   dot(x-9,yy,17,gold,12);line([[x+7,yy],[x+7,yy-55],[x+28,yy-45]],gold,5)
+   text((j+1)+'   '+['低','中','高','最高'][j],x,466,23)
+  }else{
+   let a=m.hands[j]*PI/2
+   dot(x,340,85,m.hands[j]==2?'#86e7bf':gold);dot(x,340,78,ink)
+   for(let h=0;h<12;h++)dot(x+65*sin(h*PI/6),340-65*cos(h*PI/6),h%3?2:5,cream)
+   line([[x,340],[x+53*sin(a),340-53*cos(a)]],gold,8);dot(x,340,8,cream)
+   text(['左','中','右'][j]+'  ·  '+(m.hands[j]*3||12)+' 点',x,468,23)
+  }
+ }
+ if(i<0){text('点击卡片  ·  或用方向键选择，按 E 打开',600,600,24,gold);return}
+ tagMail(196,606,224,i==1?'再听一次':'重新开始')
+ tagMail(1004,606,224,m.hint?'收起提示':'小纸提示')
+ let tip=m.hint?['重来后，依次按 1、3、4。',m.sequence.map(v=>v+1).join('   ·   '),'重来后，左边一次，中间两次。'][i]:i==1?'第 '+(m.round+1)+' 段   /   2      '+m.hits+' 颗音符':'第 '+m.steps+' 步   ·   轻点卡片或按数字键'
+ text(tip,600,614,23,gold)
+}
+
+$('#letters').onclick=()=>{if(ready)openMail()};
 $('#clue').onclick=()=>{state.clue=t+7;$('#clue').blur()};$('#act').innerText='手';$('#go').disabled=true;home();Promise.all(imgs.map(i=>i.decode())).then(()=>{document.querySelector('#loading').hidden=true;ready=true;$('#go').disabled=false;requestAnimationFrame(loop)}).catch(()=>document.querySelector('#loading').innerText='加载失败，请刷新或用浏览器打开')
 
 </script></html>
