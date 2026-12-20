@@ -234,7 +234,7 @@ function floorAt(x,z,top=100){
 function init(){
  try{renderer=new T.WebGLRenderer({canvas:$('#world'),alpha:true,antialias:!touch,powerPreference:'high-performance'})}catch{ $('#loading').innerText='需要开启 WebGL，请使用支持硬件加速的浏览器打开';return }
  shapes={roof:new T.ConeGeometry(1,1,4),box:new T.BoxGeometry(),orb:new T.SphereGeometry(1,12,9),disc:new T.CylinderGeometry(1,1,1,24),cone:new T.ConeGeometry(1,1,7),gem:new T.OctahedronGeometry(),ring:new T.TorusGeometry(1,.038,6,36)}
- detailed();materials.shadow=new T.MeshBasicMaterial({color:0x131b2a,transparent:true,opacity:.32,depthWrite:false})
+ detailed();for(const color of [ink,teal,gold,red,white])materials[color+":true"]=new T.MeshBasicMaterial({color});materials.shadow=new T.MeshBasicMaterial({color:0x131b2a,transparent:true,opacity:.32,depthWrite:false})
  perspective=new T.PerspectiveCamera(36,16/9,.1,95)
  stable=new T.OrthographicCamera(-10.95,10.95,6.16,-6.16,.1,99)
  closer=new T.OrthographicCamera(-10.65,10.65,5.99,-5.99,.1,99)
